@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jackie Chang | Central Florida Real Estate</title>
+  <meta name="description" content="Stop searching and start living in Central Florida. Jackie Chang helps Orlando move-up buyers in Winter Park, Lake Nona, Windermere, Dr. Phillips and Kissimmee." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --fg: #231F20;
+      --sand: #E8C391;
+      --primary: #C86D51;
+      --primary-hover: #b25f45;
+      --sage: #8A9A86;
+      --muted: #EDE7DF;
+      --border: rgba(35,31,32,0.15);
+      --radius: 2px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    ::selection { background: var(--primary); color: #fff; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 0 1.25rem; }
+    @media (min-width: 640px) { .container { padding: 0 2rem; } }
+    @media (min-width: 1024px) { .container { padding: 0 3rem; } }
+
+    .eyebrow { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.26em; color: rgba(35,31,32,0.5); }
+    .border-b { border-bottom: 1px solid var(--border); }
+
+    /* CTA button */
+    .cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--primary); background: var(--primary); color: #fff;
+      padding: 0.875rem 1.75rem; font-size: 0.7rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      transition: background 0.3s, border-color 0.3s, color 0.3s;
+    }
+    .cta:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .cta-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1px solid rgba(35,31,32,0.25); background: transparent; color: var(--fg);
+      padding: 0.875rem 1.75rem; font-size: 0.7rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      transition: border-color 0.3s;
+    }
+    .cta-outline:hover { border-color: rgba(35,31,32,0.6); }
+    .text-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border-bottom: 1px solid rgba(35,31,32,0.25); padding-bottom: 0.25rem;
+      font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.2em; color: rgba(35,31,32,0.7);
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .text-link:hover { border-color: var(--fg); color: var(--fg); }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      border-bottom: 1px solid var(--border);
+      background: rgba(250,247,242,0.85);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      max-width: 1400px; margin: 0 auto; height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 1.25rem;
+    }
+    @media (min-width: 640px) { .header-inner { padding: 0 2rem; } }
+    @media (min-width: 1024px) { .header-inner { padding: 0 3rem; } }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .monogram {
+      display: grid; place-items: center; width: 40px; height: 40px;
+      border: 1px solid rgba(35,31,32,0.3);
+      font-family: "Cormorant Garamond", serif; font-size: 1.125rem; line-height: 1;
+    }
+    .brand-name { font-family: "Cormorant Garamond", serif; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.22em; color: rgba(35,31,32,0.55); margin-top: 2px; }
+    .header-actions { display: flex; align-items: center; gap: 0.75rem; }
+    .header-cta { display: none; }
+    @media (min-width: 640px) { .header-cta { display: inline-flex; } }
+    .menu-btn {
+      display: grid; place-items: center; width: 44px; height: 44px;
+      border: 1px solid rgba(35,31,32,0.25); background: transparent; cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .menu-btn:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .menu-btn svg { width: 20px; height: 20px; }
+
+    /* Slide-over menu */
+    .nav-overlay {
+      position: fixed; inset: 0; z-index: 60; opacity: 0; visibility: hidden;
+      transition: opacity 0.25s, visibility 0.25s;
+    }
+    .nav-overlay.open { opacity: 1; visibility: visible; }
+    .nav-backdrop {
+      position: absolute; inset: 0; background: rgba(35,31,32,0.4);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); cursor: pointer;
+    }
+    .nav-panel {
+      position: absolute; right: 0; top: 0; height: 100%; width: 100%; max-width: 24rem;
+      background: var(--bg); border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 1.75rem; transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+    }
+    .nav-overlay.open .nav-panel { transform: translateX(0); }
+    .nav-head { display: flex; align-items: center; justify-content: space-between; }
+    .nav-head span { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.24em; color: rgba(35,31,32,0.55); }
+    .nav-close { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(35,31,32,0.25); background: transparent; cursor: pointer; transition: background 0.2s, color 0.2s; }
+    .nav-close:hover { background: var(--fg); color: var(--bg); }
+    .nav-close svg { width: 16px; height: 16px; }
+    .nav-links { margin-top: 2.5rem; display: flex; flex-direction: column; }
+    .nav-links a {
+      display: flex; align-items: baseline; gap: 1rem;
+      border-bottom: 1px solid var(--border); padding: 1rem 0;
+      font-family: "Cormorant Garamond", serif; font-size: 1.5rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-links a span { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.2em; color: rgba(35,31,32,0.4); }
+    .nav-foot { }
+    .nav-foot p { margin-top: 1.25rem; font-size: 0.75rem; line-height: 1.6; color: rgba(35,31,32,0.55); }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Hero */
+    .hero { border-bottom: 1px solid var(--border); }
+    .hero-inner {
+      max-width: 1400px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr; gap: 3.5rem;
+      padding: 4rem 1.25rem;
+    }
+    @media (min-width: 640px) { .hero-inner { padding: 4rem 2rem; } }
+    @media (min-width: 1024px) { .hero-inner { grid-template-columns: 7fr 5fr; gap: 2.5rem; padding: 6rem 3rem; } }
+    .hero h1 {
+      margin-top: 1.75rem; font-size: 2.9rem; line-height: 0.98; letter-spacing: -0.02em;
+    }
+    @media (min-width: 640px) { .hero h1 { font-size: 4rem; } }
+    @media (min-width: 1024px) { .hero h1 { font-size: 4.9rem; } }
+    .hero h1 em { font-style: italic; }
+    .hero .lead { margin-top: 2rem; max-width: 28rem; font-size: 1.125rem; line-height: 1.7; color: rgba(35,31,32,0.7); }
+    .hero .sub { margin-top: 1rem; max-width: 28rem; font-size: 0.875rem; line-height: 1.7; color: rgba(35,31,32,0.55); }
+    .hero-ctas { margin-top: 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 1.5rem; }
+    .hero-stats { margin-top: 3.5rem; max-width: 32rem; display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+    .hero-stats dt { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; }
+    .hero-stats dd { margin-top: 0.25rem; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.18em; color: rgba(35,31,32,0.5); }
+
+    .spotlight { border: 1px solid rgba(35,31,32,0.15); background: var(--sand); padding: 0.75rem; }
+    @media (min-width: 640px) { .spotlight { padding: 1rem; } }
+    .spotlight-inner { background: var(--bg); overflow: hidden; }
+    .spotlight-img { position: relative; aspect-ratio: 4/3; overflow: hidden; }
+    .spotlight-img img { width: 100%; height: 100%; object-fit: cover; }
+    .badge-status { position: absolute; left: 1rem; top: 1rem; background: var(--sage); color: #fff; padding: 0.375rem 0.75rem; font-size: 0.58rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.22em; }
+    .spotlight-meta { padding: 1.25rem; }
+    .spotlight-meta .label { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.22em; color: rgba(35,31,32,0.5); }
+    .spotlight-meta h2 { margin-top: 0.5rem; font-size: 1.5rem; }
+    .spotlight-meta .loc { margin-top: 0.25rem; font-size: 0.875rem; color: rgba(35,31,32,0.6); }
+    .spotlight-meta .specs { margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 1rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(35,31,32,0.7); }
+    .spotlight-meta .specs span { color: rgba(35,31,32,0.3); }
+
+    /* Section header */
+    .section { border-bottom: 1px solid var(--border); }
+    .section-inner { max-width: 1400px; margin: 0 auto; padding: 4rem 1.25rem; }
+    @media (min-width: 640px) { .section-inner { padding: 4rem 2rem; } }
+    @media (min-width: 1024px) { .section-inner { padding: 6rem 3rem; } }
+    .sec-head { display: flex; flex-direction: column; gap: 1.5rem; padding-bottom: 1.75rem; border-bottom: 1px solid var(--border); }
+    @media (min-width: 768px) { .sec-head { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .sec-head h2 { margin-top: 1rem; font-size: 2.25rem; line-height: 1.1; }
+    @media (min-width: 640px) { .sec-head h2 { font-size: 3rem; } }
+    .sec-head p { max-width: 20rem; font-size: 0.875rem; line-height: 1.6; color: rgba(35,31,32,0.6); }
+
+    /* Listings */
+    .filters { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-btn { border: 1px solid rgba(35,31,32,0.2); background: transparent; padding: 0.5rem 1rem; font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; color: rgba(35,31,32,0.6); cursor: pointer; transition: all 0.2s; }
+    .filter-btn:hover { border-color: rgba(35,31,32,0.5); color: var(--fg); }
+    .filter-btn.active { border-color: var(--fg); background: var(--fg); color: var(--bg); }
+    .listings { margin-top: 3rem; display: flex; flex-direction: column; gap: 3.5rem; }
+    @media (min-width: 1024px) { .listings { gap: 5rem; } }
+    .listing { display: grid; grid-template-columns: 1fr; align-items: center; gap: 2rem; }
+    @media (min-width: 1024px) { .listing { grid-template-columns: 7fr 5fr; gap: 3rem; } }
+    .listing.reverse .listing-img-wrap { order: 2; }
+    .listing-img-wrap { overflow: hidden; border: 1px solid var(--border); }
+    .listing-img { position: relative; aspect-ratio: 16/11; overflow: hidden; background: var(--muted); }
+    .listing-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease-out; }
+    .listing:hover .listing-img img { transform: scale(1.04); }
+    .badge-listing { position: absolute; left: 1rem; top: 1rem; color: #fff; padding: 0.375rem 0.75rem; font-size: 0.55rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.22em; }
+    .badge-featured { background: var(--primary); }
+    .badge-new { background: var(--sage); }
+    .listing-body { }
+    .listing-top { display: flex; align-items: center; gap: 0.75rem; }
+    .listing-neighborhood { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.22em; color: var(--primary); }
+    .listing-divider { height: 1px; flex: 1; background: var(--border); }
+    .listing-price { font-family: "Cormorant Garamond", serif; font-size: 1.25rem; }
+    .listing h3 { margin-top: 1rem; font-size: 1.875rem; line-height: 1.1; }
+    .listing .city { margin-top: 0.25rem; font-size: 0.875rem; color: rgba(35,31,32,0.55); }
+    .listing .specs { margin-top: 1.25rem; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; color: rgba(35,31,32,0.7); }
+    .listing .specs span { color: rgba(35,31,32,0.3); }
+    .listing .desc { margin-top: 1.25rem; max-width: 28rem; font-size: 0.875rem; line-height: 1.6; color: rgba(35,31,32,0.65); }
+    .no-results { margin-top: 3.5rem; border: 1px solid var(--border); background: #fff; padding: 2.5rem; text-align: center; font-size: 0.875rem; color: rgba(35,31,32,0.6); }
+
+    /* Guidance */
+    .guidance-list { border-top: 1px solid var(--border); }
+    .guidance-item { display: grid; grid-template-columns: 1fr; gap: 1.5rem; border-bottom: 1px solid var(--border); padding: 2.25rem 0; }
+    @media (min-width: 768px) { .guidance-item { grid-template-columns: 4fr 5fr 3fr; gap: 2.5rem; } }
+    .guidance-num { font-family: "Cormorant Garamond", serif; font-size: 0.875rem; color: var(--primary); }
+    .guidance-item h3 { margin-top: 0.75rem; font-size: 1.875rem; line-height: 1.1; transition: color 0.2s; }
+    .guidance-item:hover h3 { color: var(--primary); }
+    .guidance-kicker { margin-top: 0.5rem; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2em; color: rgba(35,31,32,0.45); }
+    .guidance-body { font-size: 0.875rem; line-height: 1.6; color: rgba(35,31,32,0.7); }
+    .guidance-points { display: flex; flex-direction: column; gap: 0.5rem; }
+    .guidance-points li { display: flex; gap: 0.5rem; font-size: 0.72rem; line-height: 1.6; color: rgba(35,31,32,0.55); list-style: none; }
+    .guidance-points li::before { content: ""; margin-top: 0.5rem; width: 0.75rem; height: 1px; background: var(--primary); flex-shrink: 0; }
+
+    /* Process */
+    .process { background: rgba(237,231,223,0.4); }
+    .process-grid { margin-top: 3rem; display: grid; grid-template-columns: 1fr; border: 1px solid var(--border); background: var(--border); gap: 1px; }
+    @media (min-width: 768px) { .process-grid { grid-template-columns: repeat(3,1fr); } }
+    .process-card { background: var(--bg); padding: 1.75rem; display: flex; flex-direction: column; }
+    @media (min-width: 1024px) { .process-card { padding: 2.25rem; } }
+    .process-num { font-family: "Cormorant Garamond", serif; font-size: 0.875rem; color: var(--primary); }
+    .process-card h3 { margin-top: 1rem; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; font-family: "Plus Jakarta Sans", sans-serif; }
+    .process-card p { margin-top: 1rem; font-size: 0.875rem; line-height: 1.6; color: rgba(35,31,32,0.65); }
+    .process-foot { margin-top: 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+    .process-foot p { font-size: 0.75rem; color: rgba(35,31,32,0.5); }
+
+    /* About */
+    .about-inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.25rem; }
+    @media (min-width: 640px) { .about-inner { padding: 4rem 2rem; } }
+    @media (min-width: 1024px) { .about-inner { grid-template-columns: 5fr 7fr; gap: 4rem; padding: 6rem 3rem; } }
+    .about-portrait { border: 1px solid rgba(35,31,32,0.15); background: var(--sand); padding: 0.75rem; }
+    .about-portrait .frame { aspect-ratio: 4/5; overflow: hidden; background: var(--muted); }
+    .about-portrait img { width: 100%; height: 100%; object-fit: cover; }
+    .about-text { }
+    @media (min-width: 1024px) { .about-text { padding-top: 1.5rem; } }
+    .about-text h2 { margin-top: 1rem; font-size: 2.25rem; line-height: 1.1; }
+    @media (min-width: 640px) { .about-text h2 { font-size: 3rem; } }
+    .about-quote { margin-top: 1.75rem; font-family: "Cormorant Garamond", serif; font-size: 1.5rem; line-height: 1.3; color: rgba(35,31,32,0.85); }
+    .about-body { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; font-size: 0.875rem; line-height: 1.6; color: rgba(35,31,32,0.65); }
+    .about-creds { margin-top: 2.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem 2rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+    .about-name { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; font-style: italic; }
+    .about-role { margin-top: 0.25rem; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.2em; color: rgba(35,31,32,0.45); }
+    .about-areas { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .about-areas span { border: 1px solid rgba(35,31,32,0.15); padding: 0.375rem 0.75rem; font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.16em; color: rgba(35,31,32,0.55); }
+    .about-spec { margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1.25rem; }
+    .about-spec .label { font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.2em; color: rgba(35,31,32,0.45); }
+    .about-spec p { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.6; color: rgba(35,31,32,0.7); }
+
+    /* Recent sales */
+    .sales-grid { margin-top: 3rem; display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 640px) { .sales-grid { grid-template-columns: repeat(3,1fr); } }
+    .sale { border: 1px solid var(--border); background: #fff; }
+    .sale-img { position: relative; aspect-ratio: 4/3; overflow: hidden; background: var(--muted); }
+    .sale-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease-out; }
+    .sale:hover .sale-img img { transform: scale(1.04); }
+    .badge-sold { position: absolute; left: 0.75rem; top: 0.75rem; background: var(--sage); color: #fff; padding: 0.25rem 0.625rem; font-size: 0.52rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.22em; }
+    .sale-body { padding: 1.25rem; }
+    .sale-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+    .sale-body h3 { font-size: 1.125rem; line-height: 1.2; }
+    .sale-price { font-family: "Cormorant Garamond", serif; font-size: 1rem; color: var(--primary); }
+    .sale-city { margin-top: 0.25rem; font-size: 0.75rem; color: rgba(35,31,32,0.5); }
+    .sale-specs { margin-top: 0.75rem; border-top: 1px solid var(--border); padding-top: 0.75rem; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(35,31,32,0.6); }
+    .sale-specs span { color: rgba(35,31,32,0.25); }
+
+    .testimonials { margin-top: 3.5rem; display: grid; grid-template-columns: 1fr; border: 1px solid var(--border); background: var(--border); gap: 1px; }
+    @media (min-width: 768px) { .testimonials { grid-template-columns: repeat(3,1fr); } }
+    .testimonial { background: var(--bg); padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .testimonial blockquote { font-family: "Cormorant Garamond", serif; font-size: 1.125rem; line-height: 1.3; color: rgba(35,31,32,0.85); }
+    .testimonial figcaption { margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+    .testimonial figcaption .name { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; }
+    .testimonial figcaption .loc { margin-top: 0.25rem; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(35,31,32,0.45); }
+
+    /* Consultation */
+    .consult-panel {
+      margin-top: 2.5rem; border: 1px solid rgba(35,31,32,0.15);
+      background: rgba(232,195,145,0.45); padding: 2rem;
+    }
+    @media (min-width: 640px) { .consult-panel { padding: 3rem; } }
+    .consult-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1px solid rgba(35,31,32,0.25); background: rgba(250,247,242,0.7);
+      padding: 0.375rem 0.75rem; font-size: 0.55rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.2em;
+    }
+    .consult-badge svg { width: 12px; height: 12px; color: var(--sage); }
+    .consult-panel h3 { margin-top: 1.5rem; font-size: 1.875rem; line-height: 1.1; }
+    @media (min-width: 640px) { .consult-panel h3 { font-size: 2.5rem; } }
+    .consult-panel .body { margin-top: 1rem; max-width: 32rem; font-size: 0.875rem; line-height: 1.6; color: rgba(35,31,32,0.7); }
+    .consult-panel .note { margin-top: 0.5rem; max-width: 32rem; font-size: 0.875rem; line-height: 1.6; color: rgba(35,31,32,0.55); }
+    .consult-cta { margin-top: 2.25rem; }
+    .consult-cta a { font-size: 0.7rem; }
+    .consult-sign { margin-top: 2.25rem; font-family: "Cormorant Garamond", serif; font-size: 1.5rem; font-style: italic; }
+
+    /* Footer */
+    footer { background: var(--sand); }
+    .footer-inner { max-width: 1400px; margin: 0 auto; padding: 3.5rem 1.25rem; }
+    @media (min-width: 640px) { .footer-inner { padding: 3.5rem 2rem; } }
+    @media (min-width: 1024px) { .footer-inner { padding: 4rem 3rem; } }
+    .footer-top { display: grid; grid-template-columns: 1fr; gap: 2.5rem; border-bottom: 1px solid rgba(35,31,32,0.15); padding-bottom: 2.5rem; }
+    @media (min-width: 768px) { .footer-top { grid-template-columns: 5fr 3fr 4fr; } }
+    .footer-brand-row { display: flex; align-items: center; gap: 0.75rem; }
+    .footer-name { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; }
+    .footer-brand p { margin-top: 1.25rem; max-width: 24rem; font-size: 0.875rem; line-height: 1.6; color: rgba(35,31,32,0.7); }
+    .footer-socials { margin-top: 1.5rem; display: flex; gap: 0.5rem; }
+    .footer-socials a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(35,31,32,0.25); transition: background 0.2s, color 0.2s; }
+    .footer-socials a:hover { background: var(--fg); color: var(--sand); }
+    .footer-socials svg { width: 16px; height: 16px; }
+    .footer-col h4 { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.22em; color: rgba(35,31,32,0.55); font-family: "Plus Jakarta Sans", sans-serif; font-weight: 500; }
+    .footer-col .content { margin-top: 1rem; font-size: 0.875rem; line-height: 1.6; color: rgba(35,31,32,0.75); font-style: normal; }
+    .footer-col .content p { margin: 0; }
+    .footer-col .content .gap { padding-top: 0.5rem; }
+    .footer-col .fine { padding-top: 0.5rem; font-size: 0.75rem; color: rgba(35,31,32,0.6); }
+    .footer-bottom { display: flex; flex-direction: column; gap: 1rem; padding-top: 1.75rem; }
+    @media (min-width: 640px) { .footer-bottom { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .footer-copy { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.16em; color: rgba(35,31,32,0.55); }
+    .footer-legal { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-legal a { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.16em; color: rgba(35,31,32,0.6); border-bottom: 1px solid transparent; transition: border-color 0.2s, color 0.2s; }
+    .footer-legal a:hover { border-color: rgba(35,31,32,0.4); color: var(--fg); }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="header-inner">
+    <a href="#top" class="brand">
+      <span class="monogram">JC</span>
+      <span style="display:flex;flex-direction:column;line-height:1;">
+        <span class="brand-name">Jackie Chang</span>
+        <span class="brand-sub">Orlando Real Estate</span>
+      </span>
+    </a>
+    <div class="header-actions">
+      <a href="#consultation" class="cta header-cta">Get a Free Consultation</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Slide-over menu -->
+<div class="nav-overlay" id="navOverlay">
+  <div class="nav-backdrop" id="navBackdrop"></div>
+  <aside class="nav-panel">
+    <div>
+      <div class="nav-head">
+        <span>Menu</span>
+        <button class="nav-close" id="navClose" aria-label="Close navigation menu">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <nav class="nav-links">
+        <a href="#properties" data-nav><span>01</span>Properties</a>
+        <a href="#guidance" data-nav><span>02</span>Guidance</a>
+        <a href="#process" data-nav><span>03</span>Process</a>
+        <a href="#about" data-nav><span>04</span>About Jackie</a>
+        <a href="#recent-sales" data-nav><span>05</span>Recent Sales</a>
+        <a href="#consultation" data-nav><span>06</span>Consultation</a>
+      </nav>
+    </div>
+    <div class="nav-foot">
+      <a href="#consultation" class="cta" style="width:100%;" data-nav>Get a Free Consultation</a>
+      <p>Serving Orlando, Winter Park, Lake Nona, Windermere, Dr. Phillips and Kissimmee.</p>
+    </div>
+  </aside>
+</div>
+
+<!-- Hero -->
+<section id="top" class="hero">
+  <div class="hero-inner">
+    <div class="reveal">
+      <p class="eyebrow">Orlando · Lake Nona · Windermere · Dr. Phillips</p>
+      <h1>Stop Searching.<br />Start Living in <em>Central Florida</em>.</h1>
+      <p class="lead">Your Direct Path to the Orlando Home You Deserve.</p>
+      <p class="sub">Built for move-up buyers trading a starter home for the one with the extra bedroom, the office, and the yard.</p>
+      <div class="hero-ctas">
+        <a href="#consultation" class="cta">Contact Now</a>
+        <a href="#properties" class="text-link">View current properties &nbsp;→</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>$84M+</dt><dd>Closed volume</dd></div>
+        <div><dt>11 yrs</dt><dd>Central Florida</dd></div>
+        <div><dt>38 days</dt><dd>Average to contract</dd></div>
+      </dl>
+    </div>
+    <div class="reveal" style="transition-delay:0.12s;">
+      <div class="spotlight">
+        <div class="spotlight-inner">
+          <div class="spotlight-img">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=80" alt="Winter Park Estate in Winter Park, FL 32789" />
+            <span class="badge-status">Sold</span>
+          </div>
+          <div class="spotlight-meta">
+            <p class="label">Featured property</p>
+            <h2>Winter Park Estate</h2>
+            <p class="loc">Winter Park, FL 32789</p>
+            <p class="specs">4 Bed <span>|</span> 3 Bath <span>|</span> 2,450 Sq Ft</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Listings -->
+<section id="properties" class="section">
+  <div class="section-inner">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">01. Properties</p>
+        <h2>Discover Current Properties</h2>
+      </div>
+      <p>Active listings across Central Florida, updated as homes come to market.</p>
+    </div>
+    <div class="filters reveal">
+      <button class="filter-btn active" data-filter="All">All</button>
+      <button class="filter-btn" data-filter="Winter Park">Winter Park</button>
+      <button class="filter-btn" data-filter="Lake Nona">Lake Nona</button>
+      <button class="filter-btn" data-filter="Windermere">Windermere</button>
+      <button class="filter-btn" data-filter="Dr. Phillips">Dr. Phillips</button>
+    </div>
+    <div class="listings" id="listingsContainer"></div>
+  </div>
+</section>
+
+<!-- Guidance -->
+<section id="guidance" class="section">
+  <div class="section-inner">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">02. Guidance</p>
+        <h2>Exclusive Guidance</h2>
+      </div>
+      <p>Four ways I work with Central Florida families, each priced and planned around your timeline.</p>
+    </div>
+    <div class="guidance-list" id="guidanceContainer"></div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process" class="section process">
+  <div class="section-inner">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">03. Process</p>
+        <h2>Curated Process</h2>
+      </div>
+      <p>Three steps, one point of contact, no handoffs to an assistant.</p>
+    </div>
+    <div class="process-grid" id="processContainer"></div>
+    <div class="process-foot reveal">
+      <a href="#consultation" class="cta">Get a Free Consultation</a>
+      <p>30 minutes, Eastern Time, no obligation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="section">
+  <div class="about-inner">
+    <div class="reveal">
+      <div class="about-portrait">
+        <div class="frame">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=80" alt="Jackie Chang, Central Florida real estate agent" />
+        </div>
+      </div>
+    </div>
+    <div class="about-text reveal" style="transition-delay:0.08s;">
+      <p class="eyebrow">04. Meet Jackie</p>
+      <h2>Meet Jackie Chang</h2>
+      <p class="about-quote">&ldquo;Most families I work with are not buying their first home. They are buying the home that finally fits.&rdquo;</p>
+      <div class="about-body">
+        <p>I have spent eleven years selling Orlando one neighborhood at a time. That means I know which streets in Winter Park flood, which Lake Nona blocks hear the early flights, and why a Dr. Phillips listing at the same price can be worth two hundred thousand more than one three miles away.</p>
+        <p>My job is clarity. You will know what your current home nets, what the next one costs to own, and what a fair offer looks like before you write it. Then we move quickly, because the homes worth moving for do not wait.</p>
+        <p>I live here, I raise my family here, and I answer my own phone. That is the whole promise.</p>
+      </div>
+      <div class="about-creds">
+        <div>
+          <p class="about-name">Jackie Chang</p>
+          <p class="about-role">REALTOR® · Orlando, Florida</p>
+        </div>
+        <div class="about-areas">
+          <span>Winter Park</span><span>Lake Nona</span><span>Windermere</span><span>Dr. Phillips</span><span>Kissimmee</span>
+        </div>
+      </div>
+      <div class="about-spec">
+        <p class="label">Specialties</p>
+        <p>Single-family homes, condos and townhomes, new construction, and luxury estates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Recent Sales -->
+<section id="recent-sales" class="section">
+  <div class="section-inner">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">05. Results</p>
+        <h2>Recent Sales & Clients</h2>
+      </div>
+      <p>A sample of what closed this year, and what the families said afterward.</p>
+    </div>
+    <div class="sales-grid" id="salesContainer"></div>
+    <div class="testimonials" id="testimonialsContainer"></div>
+  </div>
+</section>
+
+<!-- Consultation -->
+<section id="consultation" class="section">
+  <div class="section-inner">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">06. Consultation</p>
+        <h2>Book a Free Consultation</h2>
+      </div>
+      <p>Tell me about your move and pick a time. I call on Eastern Time and we talk it through.</p>
+    </div>
+    <div class="consult-panel reveal">
+      <span class="consult-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Book your call
+      </span>
+      <h3>Let's schedule your free consultation.</h3>
+      <p class="body">This is a live preview of the site. To book your free 30-minute consultation with Jackie, please use the full booking experience on the live site, where you can choose a day and time and I will receive your request instantly.</p>
+      <p class="note">You will pick a time slot, share a few details about your move, and receive a confirmation email right away.</p>
+      <div class="consult-cta">
+        <a href="https://jcorlandohome.base44.app#consultation" class="cta" target="_blank" rel="noopener">Book on the Live Site &nbsp;→</a>
+      </div>
+      <p class="consult-sign">Jackie Chang</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <span class="monogram">JC</span>
+          <span class="footer-name">Jackie Chang</span>
+        </div>
+        <p>Central Florida real estate for families ready for their next home. Orlando, Winter Park, Lake Nona, Windermere, Dr. Phillips and Kissimmee.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer noopener" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noreferrer noopener" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer noopener" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Orlando Office</h4>
+        <address class="content">
+          <p>000 E. Central Boulevard, Suite 000</p>
+          <p>Orlando, FL 32801</p>
+          <p class="gap">By appointment, Eastern Time</p>
+        </address>
+      </div>
+      <div class="footer-col">
+        <h4>Licensing</h4>
+        <div class="content">
+          <p>Florida Real Estate License #SL0000000</p>
+          <p>Brokerage: [Brokerage Name], Licensed Real Estate Broker</p>
+          <p class="fine">Equal Housing Opportunity. Information deemed reliable but not guaranteed.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Jackie Chang</p>
+      <div class="footer-legal">
+        <a href="https://jcorlandohome.base44.app/privacy" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://jcorlandohome.base44.app/terms" target="_blank" rel="noopener">Terms & Conditions</a>
+        <a href="https://jcorlandohome.base44.app/accessibility" target="_blank" rel="noopener">Accessibility Statement</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- Data ----
+  var LISTINGS = [
+    { id: "mizell", neighborhood: "Winter Park", address: "1420 Mizell Avenue", city: "Winter Park, FL 32789", price: "$1,285,000", badge: "FEATURED", badgeClass: "badge-featured", beds: 4, baths: 3, sqft: "2,450", description: "A 1930s bungalow rebuilt for a growing family. Original oak floors, a kitchen that opens to the yard, and a finished upstairs the kids will claim as their own.", image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=80" },
+    { id: "laureate", neighborhood: "Lake Nona", address: "9821 Laureate Boulevard", city: "Lake Nona, FL 32827", price: "$1,150,000", badge: "NEW", badgeClass: "badge-new", beds: 5, baths: 4, sqft: "3,410", description: "Five bedrooms and a loft in Laureate Park, walkable to the town center. Built for the family that needs a home office and a guest room without giving up the playroom.", image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1400&q=80" },
+    { id: "palm-lake", neighborhood: "Windermere", address: "6220 Palm Lake Circle", city: "Windermere, FL 34786", price: "$1,395,000", badge: "NEW", badgeClass: "badge-new", beds: 4, baths: 4, sqft: "3,180", description: "Gated Windermere with a pool, summer kitchen, and a downstairs primary suite. The lot backs to protected green space, so the screened lanai stays quiet all evening.", image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=80" },
+    { id: "bay-hill", neighborhood: "Dr. Phillips", address: "8130 Bay Hill Boulevard", city: "Orlando, FL 32819", price: "$1,249,000", badge: "ACTIVE", badgeClass: "badge-new", beds: 5, baths: 4, sqft: "3,620", description: "Five bedrooms in the Dr. Phillips school corridor, with a bonus room over the garage and a fenced yard. Minutes to Restaurant Row and the theme parks without the traffic noise.", image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1400&q=80" }
+  ];
+
+  var GUIDANCE = [
+    { number: "01.", title: "Buying", kicker: "Move-up buyers", body: "You have outgrown the house, not the neighborhood. We start with what your current home will actually net, then price the next one against the schools, commute and lot you actually want.", points: ["Single-family homes, condos and townhomes, new construction, luxury estates", "Bridge and contingency planning so you never carry two mortgages", "First looks at Winter Park, Dr. Phillips and Lake Nona inventory"] },
+    { number: "02.", title: "Selling", body: "Pricing is a local argument, not a formula. I price against the three closest competing homes, prepare the house for the buyers most likely to bid, and hold the launch until the marketing is ready.", points: ["Pre-list walkthrough and repair list", "Staging and photography direction", "Offer review with net-proceeds math"] },
+    { number: "03.", title: "Investing", body: "Short-term rentals near the parks, long-term holds in Kissimmee, and 1031 timelines that cannot slip. We model the numbers before you tour anything.", points: ["Rental projections by neighborhood and season", "Vacation-rental zoning and HOA checks", "1031 exchange coordination with your CPA"] },
+    { number: "04.", title: "Leasing & Relocation", kicker: "Out-of-state families", body: "Relocating families get a schedule, not a sales pitch: school calendars, commute tests at rush hour, and a lease-back when the closing dates do not line up.", points: ["Neighborhood tours mapped to your school codes", "Temporary housing and lease-back coordination", "Utilities, insurance and homestead filings"] }
+  ];
+
+  var PROCESS = [
+    { number: "01", title: "Vision & Strategy Session", body: "We sit down for 30 minutes. Your timeline, what your current home will net, and the neighborhoods worth your weekends. You leave with a written plan." },
+    { number: "02", title: "Targeted Action", body: "A short list, not a feed. I preview homes before they hit the market, schedule the tours around your schedule, and prepare your offer before the weekend ends." },
+    { number: "03", title: "Close & Live!", body: "Inspection, appraisal, and closing coordinated by one person who answers the phone. You get the keys, the survey, and a list of the people I trust in your new neighborhood." }
+  ];
+
+  var SALES = [
+    { address: "1504 Glenridge Way", city: "Winter Park, FL", price: "$1,340,000", beds: 5, baths: 4, sqft: "3,280", image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=80" },
+    { address: "9860 Sweetleaf Lane", city: "Lake Nona, FL", price: "$965,000", beds: 4, baths: 3, sqft: "2,720", image: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1200&q=80" },
+    { address: "5312 Isleworth Court", city: "Windermere, FL", price: "$1,780,000", beds: 5, baths: 5, sqft: "4,150", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" }
+  ];
+
+  var TESTIMONIALS = [
+    { quote: "We had a two-bedroom in Baldwin Park and a third baby on the way. Jackie mapped out what our sale would net, found the Winter Park house before it hit the MLS, and we moved without a gap week.", name: "Megan & Chris Alvarez", loc: "Winter Park" },
+    { quote: "She told me not to buy the first house I loved, and she was right. The one we closed on in Lake Nona had the school assignment and the yard we were holding out for.", name: "Daniel Whitfield", loc: "Lake Nona" },
+    { quote: "Our offer was one of nine. Jackie's escalation strategy and 7 p.m. phone call is why we are in Windermere instead of still looking.", name: "Priya & Amit Raman", loc: "Windermere" }
+  ];
+
+  // ---- Render listings ----
+  var lc = document.getElementById("listingsContainer");
+  function renderListings(filter) {
+    var visible = filter === "All" ? LISTINGS : LISTINGS.filter(function (l) { return l.neighborhood === filter; });
+    if (visible.length === 0) {
+      lc.innerHTML = '<div class="no-results">No active listings in this neighborhood right now. Ask me what is coming to market.</div>';
+      return;
+    }
+    lc.innerHTML = visible.map(function (l, i) {
+      var reverse = i % 2 === 1 ? " reverse" : "";
+      var badge = l.badge ? '<span class="badge-listing ' + l.badgeClass + '">' + l.badge + '</span>' : "";
+      return (
+        '<article class="listing reveal' + reverse + '">' +
+          '<div class="listing-img-wrap">' +
+            '<div class="listing-img">' +
+              '<img src="' + l.image + '" alt="' + l.address + ', ' + l.city + '" loading="lazy" />' +
+              badge +
+            '</div>' +
+          '</div>' +
+          '<div class="listing-body">' +
+            '<div class="listing-top">' +
+              '<span class="listing-neighborhood">' + l.neighborhood + '</span>' +
+              '<span class="listing-divider"></span>' +
+              '<span class="listing-price">' + l.price + '</span>' +
+            '</div>' +
+            '<h3>' + l.address + '</h3>' +
+            '<p class="city">' + l.city + '</p>' +
+            '<p class="specs">' + l.beds + ' Bed <span>|</span> ' + l.baths + ' Bath <span>|</span> ' + l.sqft + ' Sq Ft</p>' +
+            '<p class="desc">' + l.description + '</p>' +
+            '<a href="#consultation" class="text-link" style="margin-top:1.75rem;">Tour this home &nbsp;→</a>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join("");
+    observeReveals();
+  }
+  renderListings("All");
+
+  document.querySelectorAll(".filter-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      renderListings(btn.getAttribute("data-filter"));
+    });
+  });
+
+  // ---- Render guidance ----
+  document.getElementById("guidanceContainer").innerHTML = GUIDANCE.map(function (g, i) {
+    var kicker = g.kicker ? '<p class="guidance-kicker">' + g.kicker + '</p>' : "";
+    var points = g.points.map(function (p) { return "<li>" + p + "</li>"; }).join("");
+    return (
+      '<div class="guidance-item reveal">' +
+        '<div><span class="guidance-num">' + g.number + '</span><h3>' + g.title + '</h3>' + kicker + '</div>' +
+        '<p class="guidance-body">' + g.body + '</p>' +
+        '<ul class="guidance-points">' + points + '</ul>' +
+      '</div>'
+    );
+  }).join("");
+
+  // ---- Render process ----
+  document.getElementById("processContainer").innerHTML = PROCESS.map(function (s) {
+    return (
+      '<div class="process-card reveal"><span class="process-num">' + s.number + '.</span>' +
+      '<h3>' + s.title + '</h3><p>' + s.body + '</p></div>'
+    );
+  }).join("");
+
+  // ---- Render sales ----
+  document.getElementById("salesContainer").innerHTML = SALES.map(function (s) {
+    return (
+      '<article class="sale reveal">' +
+        '<div class="sale-img"><img src="' + s.image + '" alt="' + s.address + ', ' + s.city + '" loading="lazy" /><span class="badge-sold">Sold</span></div>' +
+        '<div class="sale-body">' +
+          '<div class="sale-top"><h3>' + s.address + '</h3><span class="sale-price">' + s.price + '</span></div>' +
+          '<p class="sale-city">' + s.city + '</p>' +
+          '<p class="sale-specs">' + s.beds + ' Bed <span>|</span> ' + s.baths + ' Bath <span>|</span> ' + s.sqft + ' Sq Ft</p>' +
+        '</div>' +
+      '</article>'
+    );
+  }).join("");
+
+  // ---- Render testimonials ----
+  document.getElementById("testimonialsContainer").innerHTML = TESTIMONIALS.map(function (t) {
+    return (
+      '<figure class="testimonial reveal"><blockquote>&ldquo;' + t.quote + '&rdquo;</blockquote>' +
+      '<figcaption><p class="name">' + t.name + '</p><p class="loc">' + t.loc + '</p></figcaption></figure>'
+    );
+  }).join("");
+
+  // ---- Reveal on scroll ----
+  var io;
+  function observeReveals() {
+    if (!("IntersectionObserver" in window)) {
+      document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("visible"); });
+      return;
+    }
+    if (!io) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+    }
+    document.querySelectorAll(".reveal:not(.visible)").forEach(function (el) { io.observe(el); });
+  }
+  observeReveals();
+
+  // ---- Mobile nav ----
+  var overlay = document.getElementById("navOverlay");
+  var menuBtn = document.getElementById("menuBtn");
+  var navClose = document.getElementById("navClose");
+  var navBackdrop = document.getElementById("navBackdrop");
+  function openNav() { overlay.classList.add("open"); document.body.style.overflow = "hidden"; }
+  function closeNav() { overlay.classList.remove("open"); document.body.style.overflow = ""; }
+  menuBtn.addEventListener("click", openNav);
+  navClose.addEventListener("click", closeNav);
+  navBackdrop.addEventListener("click", closeNav);
+  document.querySelectorAll("[data-nav]").forEach(function (link) { link.addEventListener("click", closeNav); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeNav(); });
+})();
+</script>
+</body>
+</html>
