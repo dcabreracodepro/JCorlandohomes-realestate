@@ -1,0 +1,86 @@
+{
+  "name": "BookingRequest",
+  "type": "object",
+  "properties": {
+    "first_name": {
+      "type": "string",
+      "description": "Visitor's first name"
+    },
+    "last_name": {
+      "type": "string",
+      "description": "Visitor's last name"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Visitor's phone number"
+    },
+    "email": {
+      "type": "string",
+      "description": "Visitor's email address"
+    },
+    "service": {
+      "type": "string",
+      "description": "Service the visitor asked about"
+    },
+    "message": {
+      "type": "string",
+      "description": "What the visitor shared about their move"
+    },
+    "slot_date": {
+      "type": "string",
+      "description": "Requested call date (YYYY-MM-DD, Eastern)"
+    },
+    "slot_time": {
+      "type": "string",
+      "description": "Requested 30 minute call window"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "contacted",
+        "closed"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "green"
+      ],
+      "default": "new",
+      "description": "Where the request stands"
+    }
+  },
+  "required": [
+    "first_name",
+    "last_name",
+    "phone",
+    "email",
+    "slot_date",
+    "slot_time"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
